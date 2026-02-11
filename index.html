@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --rosa:#ff4d6d;
+    --rojo:#d62828;
+    --fondo:#0b0b14;
+    --texto:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top, #1b1b2f, var(--fondo));
+    color:var(--texto);
+    overflow-x:hidden;
+}
+
+/* Fondo estrellas */
+.estrellas{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+}
+.estrellas::after{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:radial-gradient(#fff 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:mover 60s linear infinite;
+    opacity:0.15;
+}
+@keyframes mover{
+    from{transform:translate(0,0);}
+    to{transform:translate(-500px,-500px);}
+}
+
+/* Corazones */
+.corazon{
+    position:fixed;
+    bottom:-10vh;
+    color:rgba(255,77,109,0.7);
+    animation:flotar linear infinite;
+    z-index:-1;
+}
+@keyframes flotar{
+    from{
+        transform:translateY(0) scale(0.6);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* Contenedor */
+.contenedor{
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* Portada */
+.portada{
+    text-align:center;
+    padding:80px 20px;
+}
+.portada h1{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(3rem,8vw,5rem);
+    color:#ffb3c1;
+    text-shadow:0 0 20px rgba(255,77,109,0.8);
+}
+.portada p{
+    margin-top:20px;
+    font-size:1.2rem;
+    opacity:0.9;
+}
+
+/* Carta */
+.carta{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 40px rgba(255,77,109,0.15);
+    margin-bottom:50px;
+}
+
+.linea{
+    margin-bottom:18px;
+    line-height:1.8;
+    font-size:1rem;
+}
+
+/* Cursor */
+.cursor{
+    display:inline-block;
+    margin-left:3px;
+    animation:blink 1s infinite;
+}
+@keyframes blink{
+    0%,50%{opacity:1;}
+    51%,100%{opacity:0;}
+}
+
+/* Firma */
+.firma{
+    margin-top:30px;
+    text-align:right;
+    color:#ffccd5;
+    font-weight:600;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .carta{padding:20px;}
+    .linea{font-size:0.95rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="estrellas"></div>
+
+<div class="contenedor">
+
+    <section class="portada">
+        <h1>Feliz San Valentín 💖</h1>
+        <p>Esta carta se escribió con el corazón</p>
+    </section>
+
+    <section class="carta" id="carta"></section>
+
+</div>
+
+<script>
+// TEXTO DE LA CARTA
+const texto = [
+"Hola,",
+"",
+"Feliz San Valentín. Sé que este día es especial para muchos y quería aprovecharlo para decirte algunas cosas que llevo tiempo queriendo expresar.",
+"",
+"Desde que te conocí, mi vida cambió de una forma que no esperaba. Llegaste sin avisar y de repente te convertiste en una de las personas más importantes para mí. Cada conversación contigo es un regalo, cada momento que compartimos se queda grabado en mi memoria.",
+"",
+"Me haces sentir escuchado, apoyado, valorado. Tienes esa forma especial de hacerme sonreír incluso en los días difíciles. Tu voz me calma, tus palabras me inspiran, tu presencia, aunque sea a la distancia, me reconforta de una manera que no puedo explicar.",
+"",
+"Eres hermosa, no solo por fuera sino por dentro. Tienes un corazón enorme, una forma de ser única que me tiene completamente cautivado. Cada día descubro algo nuevo de ti que me enamora más, y honestamente no quiero que eso pare nunca.",
+"",
+"No sé qué nos depare el futuro, pero sí sé que quiero que formes parte de él. Quiero seguir conociéndote, seguir descubriéndote, seguir construyendo esto que tenemos. Porque lo que siento por ti es real, es profundo, y cada día se hace más fuerte.",
+"",
+"Tal vez algún día las cosas puedan ser diferentes entre nosotros, tal vez podamos ser algo más de lo que somos ahora. No tengo prisa, pero sí tengo esperanza. Porque alguien como tú no se encuentra todos los días, y yo no quiero dejarte ir.",
+"",
+"Gracias por ser parte de mi vida, por hacerme sentir lo que me haces sentir, por ser exactamente quien eres. Este San Valentín quería que supieras lo especial que eres para mí.",
+"",
+"Te quiero mucho, más de lo que las palabras pueden expresar.",
+"",
+"Feliz día del amor y la amistad.",
+"",
+"Con todo mi cariño,",
+"Andres Velez ™"
+];
+
+const carta = document.getElementById("carta");
+let lineaActual = 0;
+let letraActual = 0;
+let parrafo;
+let cursor;
+
+// Escribir letra por letra
+function escribir(){
+    if(lineaActual >= texto.length){
+        if(cursor) cursor.remove();
+        return;
+    }
+
+    if(letraActual === 0){
+        parrafo = document.createElement("p");
+        parrafo.className = "linea";
+        carta.appendChild(parrafo);
+
+        cursor = document.createElement("span");
+        cursor.className = "cursor";
+        cursor.textContent = "|";
+        parrafo.appendChild(cursor);
+    }
+
+    if(letraActual < texto[lineaActual].length){
+        parrafo.textContent = parrafo.textContent.replace("|","") + texto[lineaActual][letraActual];
+        parrafo.appendChild(cursor);
+        letraActual++;
+        setTimeout(escribir, 45);
+    }else{
+        letraActual = 0;
+        lineaActual++;
+        setTimeout(escribir, 700);
+    }
+}
+
+// Corazones
+for(let i=0;i<35;i++){
+    let c = document.createElement("div");
+    c.className = "corazon";
+    c.textContent = "❤";
+    c.style.left = Math.random()*100+"vw";
+    c.style.fontSize = (Math.random()*20+10)+"px";
+    c.style.animationDuration = (Math.random()*6+6)+"s";
+    document.body.appendChild(c);
+}
+
+// Iniciar
+setTimeout(escribir, 1200);
+</script>
+
+</body>
+</html>
